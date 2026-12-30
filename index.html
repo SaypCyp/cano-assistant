@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e16">
+<title>CANO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e16;color:#f5efff;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button{font:inherit;cursor:pointer}
+#splash{
+ position:fixed;inset:0;background:#100e16;z-index:10;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;animation:fade 0.6s ease 2s forwards;
+}
+.face{
+ width:100px;height:100px;border-radius:50%;
+ background:#9565e9;display:flex;align-items:center;
+ justify-content:center;gap:22px;
+ animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.eye{width:15px;height:15px;border-radius:50%;background:#24163d}
+@keyframes rise{
+ from{transform:translateY(180px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+header{
+ height:65px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 20px;
+ border-bottom:1px solid #30283b;
+}
+.menu-btn{
+ border:0;background:none;color:white;font-size:27px;
+}
+.logo{font-size:21px;font-weight:700;letter-spacing:2px}
+main{padding:24px 18px;max-width:700px;margin:auto}
+.welcome{text-align:center;margin:65px 0 35px}
+.welcome .face{width:82px;height:82px;margin:auto}
+.welcome h2{font-size:23px;margin:20px 0 8px}
+.muted{color:#a99bb8;font-size:14px}
+.chat{
+ position:fixed;bottom:20px;left:16px;right:16px;
+ max-width:668px;margin:auto;background:#211b2b;
+ border:1px solid #40334f;border-radius:22px;
+ padding:8px;display:flex;gap:8px;
+}
+.chat input{
+ flex:1;min-width:0;background:transparent;border:0;
+ outline:0;color:white;padding:12px;font-size:15px;
+}
+.send{
+ background:#9565e9;border:0;border-radius:15px;
+ color:white;padding:0 18px;
+}
+#messages{padding-bottom:90px}
+.message{
+ background:#211b2b;border-radius:15px;
+ padding:12px 15px;margin:12px 0;line-height:1.5;
+}
+.user{background:#49336b;margin-left:35px}
+#sidebar{
+ position:fixed;inset:0;background:#100e16;
+ z-index:5;padding:25px 20px;
+ transform:translateX(-100%);transition:.25s;
+}
+#sidebar.open{transform:translateX(0)}
+.side-head{display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:30px}
+.close{background:none;border:0;color:white;font-size:25px}
+.nav{
+ width:100%;padding:16px;margin:5px 0;
+ background:#211b2b;border:0;border-radius:13px;
+ color:#f5efff;text-align:left;font-size:16px;
+}
+.nav:active{background:#49336b}
+.panel{
+ background:#211b2b;padding:18px;border-radius:16px;
+ margin:12px 0;border:1px solid #352b42;
+}
+.panel h3{margin:0 0 8px}
+.page-title{font-size:25px;margin:20px 0}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+ <div class="face"><span class="eye"></span><span class="eye"></span></div>
+ <h2 style="letter-spacing:4px">CANO</h2>
+</div>
+
+<header>
+ <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ <div class="logo">CANO</div>
+ <div style="width:28px"></div>
+</header>
+
+<div id="sidebar">
+ <div class="side-head">
+  <div class="logo">CANO</div>
+  <button class="close" onclick="toggleMenu()">×</button>
+ </div>
+ <button class="nav" onclick="showPage('home')">⌂　 Ana ekran</button>
+ <button class="nav" onclick="showPage('dashboard')">▦　 Kontrol paneli</button>
+ <button class="nav" onclick="showPage('projects')">▣　 Projeler</button>
+ <button class="nav" onclick="showPage('tasks')">☷　 Görevler ve takvim</button>
+ <button class="nav" onclick="showPage('memory')">◉　 Hafıza</button>
+ <button class="nav" onclick="showPage('research')">⌕　 Araştırma</button>
+ <button class="nav" onclick="showPage('files')">▤　 Dosyalar</button>
+ <button class="nav" onclick="showPage('history')">↶　 Sohbet geçmişi</button>
+ <button class="nav" onclick="showPage('settings')">⚙　 Ayarlar</button>
+</div>
+
+<main>
+ <section id="home">
+  <div class="welcome">
+   <div class="face"><span class="eye"></span><span class="eye"></span></div>
+   <h2>Merhaba!</h2>
+   <div class="muted">Bugün ne yapıyoruz?</div>
+  </div>
+  <div id="messages"></div>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <h1 class="page-title">Kontrol paneli</h1>
+  <div class="panel"><h3>Projeler</h3><span class="muted">Aktif projelerini burada takip edeceksin.</span></div>
+  <div class="panel"><h3>Görevler</h3><span class="muted">Bekleyen ve tamamlanan görevlerin.</span></div>
+  <div class="panel"><h3>Son aktiviteler</h3><span class="muted">CANO'nun son işlemleri burada görünecek.</span></div>
+ </section>
+
+ <section id="projects" class="hidden"><h1 class="page-title">Projeler</h1><div class="panel">Projelerin burada listelenecek.</div></section>
+ <section id="tasks" class="hidden"><h1 class="page-title">Görevler ve takvim</h1><div class="panel">Görevlerini burada yöneteceksin.</div></section>
+ <section id="memory" class="hidden"><h1 class="page-title">Hafıza</h1><div class="panel">CANO'nun kayıtlı hafızası burada olacak.</div></section>
+ <section id="research" class="hidden"><h1 class="page-title">Araştırma</h1><div class="panel">Araştırma araçları burada olacak.</div></section>
+ <section id="files" class="hidden"><h1 class="page-title">Dosyalar</h1><div class="panel">Dosyaların burada yer alacak.</div></section>
+ <section id="history" class="hidden"><h1 class="page-title">Sohbet geçmişi</h1><div class="panel">Eski konuşmaların burada listelenecek.</div></section>
+ <section id="settings" class="hidden"><h1 class="page-title">Ayarlar</h1><div class="panel">CANO ayarları burada olacak.</div></section>
+</main>
+
+<div class="chat" id="chatbox">
+ <input id="messageInput" placeholder="CANO'ya mesaj gönder..."
+ onkeydown="if(event.key==='Enter')sendMessage()">
+ <button class="send" onclick="sendMessage()">➤</button>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+function showPage(page){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.getElementById("sidebar").classList.remove("open");
+ document.getElementById("chatbox").style.display=page==="home"?"flex":"none";
+}
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const text=input.value.trim();
+ if(!text)return;
+ const messages=document.getElementById("messages");
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=text;
+ messages.appendChild(user);
+ const reply=document.createElement("div");
+ reply.className="message";
+ reply.textContent="Mesajını aldım. Gerçek yapay zekâ bağlantısını bir sonraki aşamada ekleyeceğiz.";
+ messages.appendChild(reply);
+ input.value="";
+ window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
